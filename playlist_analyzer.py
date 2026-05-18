@@ -8,7 +8,7 @@ This program caclulates total playtime, finds the longest song, filters songs by
 Inputs:
 - song name (string)
 - song genre (string)
-- song length in seconds (integer)
+- song length in seconds (float)
 
 Processes:
 - calculate total playtime (convert to minutes + seconds)
@@ -30,8 +30,8 @@ songs = []
 for i in range(playlist):
     print(f"\nSong #{i+1}")
     name = input("Song name: ").capitalize()
+    length = float(input("Song length in seconds: "))
     genre = input("Genre: ").lower()
-    length = int(input("Song length in seconds: "))
     songs.append({"name": name, "genre": genre, "length": length})
 
 print("Done processing!")
@@ -63,7 +63,7 @@ for song in songs:
 
 print(f"\nPLAYLIST SUMMARY:")
 print(f"Total playlist time: {total_time} seconds")
-print(f"Longest song: {song['name']}")
+print(f"Longest song: {longest_song['name']}")
 print(f"Pop songs: {pop_songs}")
 print(f"Country songs: {country_songs}")
 print(f"Gospel songs: {gospel_songs}")
